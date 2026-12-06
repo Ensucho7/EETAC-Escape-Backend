@@ -10,7 +10,8 @@ import java.util.Properties;
 
 /**
  * Llegeix la configuracio de la BBDD de db.properties (classpath) i obre connexions JDBC.
- * Qualsevol valor es pot sobreescriure amb una propietat de sistema, p.ex. -Ddb.password=xxx
+ * Qualsevol valor es pot sobreescriure amb una variable d'entorn (DB_HOST, DB_PORT, DB_NAME,
+ * DB_USER, DB_PASSWORD) o amb una propietat de sistema, p.ex. -Ddb.password=xxx
  */
 public class DBUtils {
     private static final Logger logger = Logger.getLogger(DBUtils.class);
@@ -28,28 +29,30 @@ public class DBUtils {
         }
     }
 
-    private static String get(String key, String def) {
-        return System.getProperty(key, props.getProperty(key, def));
+    private static String get(String key, String env, String def) {
+        String value = System.getProperty(key);
+        if (value == null) value = System.getenv(env);
+        return value != null ? value : props.getProperty(key, def);
     }
 
     public static String getDbHost() {
-        return get("db.host", "127.0.0.1");
+        return get("db.host", "DB_HOST", "127.0.0.1");
     }
 
     public static String getDbPort() {
-        return get("db.port", "3306");
+        return get("db.port", "DB_PORT", "3306");
     }
 
     public static String getDb() {
-        return get("db.name", "dsaDB");
+        return get("db.name", "DB_NAME", "dsaDB");
     }
 
     public static String getDbUser() {
-        return get("db.user", "userDB");
+        return get("db.user", "DB_USER", "userDB");
     }
 
     public static String getDbPasswd() {
-        return get("db.password", "");
+        return get("db.password", "DB_PASSWORD", "");
     }
 
     public static String getUrl() {
