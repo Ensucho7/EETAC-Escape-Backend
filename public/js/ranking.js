@@ -1,6 +1,11 @@
 "use strict";
 
 function initRanking(table) {
+    if (!userId) {
+        location.replace("index.html");
+        return;
+    }
+
     runAction(async () => {
         const games = await request("ranking");
         games.forEach((game, index) => {

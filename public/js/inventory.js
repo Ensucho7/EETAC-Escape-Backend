@@ -2,7 +2,7 @@
 
 function initInventory(table) {
     if (!userId) {
-        showStatus("Inicia sesión para ver tu inventario.");
+        location.replace("index.html");
         return;
     }
 

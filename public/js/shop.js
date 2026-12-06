@@ -1,6 +1,11 @@
 "use strict";
 
 function initShop(table) {
+    if (!userId) {
+        location.replace("index.html");
+        return;
+    }
+
     runAction(async () => {
         const items = await request("items");
         for (const item of items) {
@@ -12,11 +17,7 @@ function initShop(table) {
                 }, table.querySelectorAll("button"));
             });
         }
-        if (!items.length) {
-            showStatus("No hay objetos en la tienda.");
-        } else {
-            showStatus(userId ? "" : "Inicia sesión para comprar objetos.");
-        }
+        showStatus(items.length ? "" : "No hay objetos en la tienda.");
     });
 }
 

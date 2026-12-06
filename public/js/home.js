@@ -8,7 +8,7 @@ function showProfile(user) {
 
 function initHome(form) {
     if (!userId) {
-        showStatus("Inicia sesión para ver tu perfil.");
+        location.replace("index.html");
         return;
     }
 
