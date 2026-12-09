@@ -72,4 +72,32 @@ public class UserService {
         return Response.ok(user).build();
     }
 
+
+    @POST
+    @Path("/{id}/hints/{hintId}")
+    @ApiOperation(value = "Consumir una pista", notes = "Descompta els ECTS de la pista a l'usuari")
+    @ApiResponses({
+            @ApiResponse(code = 200, message = "Pista consumida"),
+            @ApiResponse(code = 402, message = "ECTS insuficients"),
+            @ApiResponse(code = 404, message = "Usuari o pista no trobada")
+    })
+    public Response useHint(@PathParam("id") String id, @PathParam("hintId") String hintId) {
+        edu.upc.dsa.models.Hint hint = null;
+        for (edu.upc.dsa.models.Level level : this.gm.getLevels()) {
+            for (edu.upc.dsa.models.Hint h : this.gm.getHintsByLevel(level.getId())) {
+                if (hintId.equals(h.getId())) {
+                    hint = h;
+                }
+            }
+        }
+        if (this.gm.getUser(id) == null || hint == null) {
+            return Response.status(404).entity("{\"error\":\"Usuari o pista no trobada\"}").build();
+        }
+        User user = this.gm.useHint(id, hintId);
+        if (user == null) {
+            return Response.status(402).entity("{\"error\":\"ECTS insuficients\"}").build();
+        }
+        return Response.ok(hint).build();
+    }
+
 }

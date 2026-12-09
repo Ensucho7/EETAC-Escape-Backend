@@ -45,6 +45,7 @@ public interface GameManager {
     Hint addHint(String id, String levelId, String text, int cost);
 
     List<Hint> getHintsByLevel(String levelId);
+    User useHint(String userId, String hintId);
 
     User updateUserLevel(String userId, int ordre);
 

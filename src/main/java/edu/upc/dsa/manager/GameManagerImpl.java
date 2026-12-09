@@ -253,6 +253,23 @@ public class GameManagerImpl implements GameManager {
         }
     }
 
+    public User useHint(String userId, String hintId) {
+        logger.info("Entrant a useHint amb userId " + userId + " i hintId " + hintId);
+        try (Session session = FactorySession.openSession()) {
+            User user = session.get(User.class, userId);
+            Hint hint = session.get(Hint.class, hintId);
+            if (user == null || hint == null) {
+                return null;
+            }
+            if (user.getEcts() < hint.getCost()) {
+                return null;
+            }
+            user.setEcts(user.getEcts() - hint.getCost());
+            session.update(user);
+            return user;
+        }
+    }
+
     public User updateUserLevel(String userId, int ordre) {
         logger.info("Entrant a updateUserLevel amb userId " + userId + " i ordre " + ordre);
         try (Session session = FactorySession.openSession()) {

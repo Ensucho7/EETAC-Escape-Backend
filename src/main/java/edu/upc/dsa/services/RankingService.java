@@ -10,6 +10,7 @@ import io.swagger.annotations.ApiResponse;
 import javax.ws.rs.GET;
 import javax.ws.rs.Path;
 import javax.ws.rs.Produces;
+import javax.ws.rs.QueryParam;
 import javax.ws.rs.core.GenericEntity;
 import javax.ws.rs.core.MediaType;
 import javax.ws.rs.core.Response;
@@ -28,8 +29,16 @@ public class RankingService {
     @GET
     @ApiOperation(value = "Ranking", notes = "Partides ordenades per puntuacio")
     @ApiResponse(code = 200, message = "Ranking obtingut")
-    public Response getRanking() {
-        List<GameSession> ranking = this.gm.getRanking();
+    public Response getRanking(@QueryParam("limit") Integer limit, @QueryParam("userId") String userId) {
+        List<GameSession> ranking = new java.util.ArrayList<GameSession>();
+        for (GameSession game : this.gm.getRanking()) {
+            if (userId == null || userId.equals(game.getUserId())) {
+                ranking.add(game);
+            }
+        }
+        if (limit != null && limit >= 0 && ranking.size() > limit) {
+            ranking = ranking.subList(0, limit);
+        }
         GenericEntity<List<GameSession>> entity = new GenericEntity<List<GameSession>>(ranking) {
         };
         return Response.ok(entity).build();
