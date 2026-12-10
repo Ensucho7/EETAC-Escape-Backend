@@ -94,10 +94,6 @@ function initHome() {
         hintsBtn.textContent = panel.hidden ? "Veure pistes" : "Amaga les pistes";
         if (!panel.hidden) runAction(() => loadHints(current, user));
     });
-    document.getElementById("playBtn").addEventListener("click", e => {
-        e.preventDefault();
-        showStatus("El joc s'obre des de l'app d'Android. El teu progrés es desa automàticament.");
-    });
 
     const pick = level => {
         if (level.ordre === user.nivellActual) return;
