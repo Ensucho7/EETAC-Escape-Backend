@@ -361,3 +361,6 @@ main.page { padding-top: 56px; padding-bottom: 96px; display: flex; flex-directi
 .select:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
 .stop:disabled { cursor: default; }
 .identity .chip { align-self: flex-start; }
+.avatar[aria-current="page"] { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--accent); }
+a.avatar { transition: box-shadow .15s; }
+a.avatar:hover { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--line); }

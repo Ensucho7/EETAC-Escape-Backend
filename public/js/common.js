@@ -136,7 +136,7 @@ const pages = [
 
 function renderShell() {
     const current = document.body.dataset.page;
-    const links = (withIcons) => pages.map(([key, label, href]) =>
+    const links = (withIcons) => pages.filter(([key]) => withIcons || key !== "perfil").map(([key, label, href]) =>
         `<a href="${href}"${key === current ? ' aria-current="page"' : ""}>${withIcons ? icons[key] : ""}<span>${label}</span></a>`).join("");
 
     const header = document.getElementById("appHeader");
@@ -148,7 +148,7 @@ function renderShell() {
             <nav class="nav" aria-label="Navegació principal">${links(false)}</nav>
             <div class="player">
               <span class="chip" title="ECTS disponibles">${icons.ects}<span data-ects>—</span> ECTS</span>
-              <a class="avatar" href="profile.html" aria-label="El teu perfil" data-initial>·</a>
+              <a class="avatar" href="profile.html" aria-label="El teu perfil"${current === "perfil" ? ' aria-current="page"' : ""} data-initial>·</a>
             </div></div>`;
     }
     const tabbar = el("nav", { class: "tabbar", "aria-label": "Navegació" }, links(true));
