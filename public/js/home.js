@@ -23,7 +23,7 @@ function initHome(form) {
         }
         level.value = String(user.nivellActual);
         fieldset.disabled = levels.length === 0;
-        showStatus(levels.length ? "" : "No hay niveles disponibles.");
+        showStatus(levels.length ? "" : "No hi ha nivells disponibles.");
     });
 
     form.addEventListener("submit", event => {
@@ -31,7 +31,7 @@ function initHome(form) {
         runAction(async () => {
             const user = await request(userPath + "/level", "PUT", { ordre: Number(level.value) });
             showProfile(user);
-            showStatus("Nivel actualizado.");
+            showStatus("Nivell actualitzat.");
         }, [fieldset]);
     });
 }

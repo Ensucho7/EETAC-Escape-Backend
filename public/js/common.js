@@ -17,7 +17,7 @@ async function request(path, method = "GET", data) {
     try {
         response = await fetch(api + path, options);
     } catch {
-        throw new Error("No se pudo conectar con el servidor.");
+        throw new Error("No s'ha pogut connectar amb el servidor.");
     }
 
     const type = response.headers.get("Content-Type") || "";
@@ -35,7 +35,7 @@ function showStatus(message, isError = false) {
 
 async function runAction(action, controls = []) {
     controls.forEach(control => { control.disabled = true; });
-    showStatus("Cargando…");
+    showStatus("Carregant…");
     try {
         await action();
     } catch (error) {
@@ -49,7 +49,7 @@ function initSessionLink() {
     const link = document.getElementById("sessionLink");
     if (!link || !userId) return;
 
-    link.textContent = "Cerrar sesión";
+    link.textContent = "Tanca la sessió";
     link.addEventListener("click", () => sessionStorage.removeItem(sessionKey));
 }
 

@@ -1,30 +1,56 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Tienda | EETAC Escape</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1425" />
+    <title>Botiga | EETAC Escape</title>
+    <link rel="stylesheet" href="css/escape.css" />
     <script src="js/common.js" defer></script>
     <script src="js/shop.js" defer></script>
-</head>
-<body>
-<main class="container py-4">
-    <nav class="nav nav-pills flex-wrap mb-4" aria-label="Navegación principal">
-        <a class="nav-link" href="home.html">Perfil</a>
-        <a class="nav-link active" aria-current="page" href="shop.html">Tienda</a>
-        <a class="nav-link" href="inventory.html">Inventario</a>
-        <a class="nav-link" href="ranking.html">Clasificación</a>
-        <a class="nav-link" id="sessionLink" href="index.html">Iniciar sesión</a>
-    </nav>
-    <h1 class="mb-4">Tienda</h1>
-    <div class="table-responsive">
-        <table class="table" id="shopItems" aria-label="Catálogo">
-            <thead><tr><th scope="col">Objeto</th><th scope="col">Descripción</th><th scope="col">Precio (ECTS)</th><th scope="col">Acción</th></tr></thead>
-            <tbody></tbody>
+    <script src="js/visuals.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="home.html"
+        ><span class="brand-mark">↗</span
+        ><span>EETAC<span class="brand-light"> ESCAPE</span></span></a
+      >
+      <nav aria-label="Navegació principal">
+        <a href="home.html">Perfil</a
+        ><a class="active" aria-current="page" href="shop.html">Botiga</a
+        ><a href="inventory.html">Inventari</a
+        ><a href="ranking.html">Classificació</a>
+      </nav>
+      <a id="sessionLink" class="session-link" href="index.html"
+        >Inicia la sessió</a
+      >
+    </header>
+    <main class="page">
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">LA BOTIGA DEL CAMPUS</p>
+          <h1>Equip per a<br />l'impossible.</h1>
+          <p class="muted">
+            Inverteix els teus ECTS en aliats per a la teva pròxima missió.
+          </p>
+        </div>
+        <img class="heading-art" src="assets/casc.png" alt="" />
+      </section>
+      <div class="catalog-wrap">
+        <table class="catalog" id="shopItems" aria-label="LA BOTIGA DEL CAMPUS">
+          <thead>
+            <tr>
+              <th scope="col">Objecte</th>
+              <th scope="col">Descripció</th>
+              <th scope="col">Preu (ECTS)</th>
+              <th scope="col">Acció</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
         </table>
-    </div>
-    <p id="status" class="mt-3" role="status"></p>
-</main>
-</body>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </main>
+  </body>
 </html>

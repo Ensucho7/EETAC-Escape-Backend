@@ -6,7 +6,7 @@ function initAccount(form) {
         const username = form.elements.username.value.trim();
         const password = form.elements.password.value;
         if (!username || !password) {
-            showStatus("Introduce el usuario y la contraseña.", true);
+            showStatus("Introdueix l'usuari i la contrasenya.", true);
             return;
         }
 
@@ -16,7 +16,7 @@ function initAccount(form) {
             : { username, password };
         runAction(async () => {
             const user = await request(registering ? "users" : "sessions", "POST", data);
-            if (!user?.id) throw new Error("No se pudo iniciar la sesión.");
+            if (!user?.id) throw new Error("No s'ha pogut iniciar la sessió.");
             sessionStorage.setItem(sessionKey, user.id);
             location.assign("home.html");
         }, [form.querySelector("fieldset")]);

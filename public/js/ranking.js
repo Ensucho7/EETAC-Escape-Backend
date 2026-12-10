@@ -11,7 +11,7 @@ function initRanking(table) {
         games.forEach((game, index) => {
             addRow(table, [index + 1, game.userId, game.puntuacio, game.tempsEmprat]);
         });
-        showStatus(games.length ? "" : "Todavía no hay partidas en la clasificación.");
+        showStatus(games.length ? "" : "Encara no hi ha partides a la classificació.");
     });
 }
 

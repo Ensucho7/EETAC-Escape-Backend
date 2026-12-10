@@ -13,11 +13,11 @@ function initShop(table) {
             addItemAction(row, "Comprar", item.nom, () => {
                 runAction(async () => {
                     await request(userPath + "/inventory", "POST", { itemId: item.id, quantitat: 1 });
-                    showStatus("Objeto comprado. Puedes verlo en el inventario.");
+                    showStatus("Objecte comprat. El pots veure a l'inventari.");
                 }, table.querySelectorAll("button"));
             });
         }
-        showStatus(items.length ? "" : "No hay objetos en la tienda.");
+        showStatus(items.length ? "" : "No hi ha objectes a la botiga.");
     });
 }
 

@@ -12,20 +12,20 @@ function initInventory(table) {
         table.tBodies[0].replaceChildren();
         for (const entry of entries) {
             const row = addRow(table, [entry.itemId, entry.quantitat]);
-            addItemAction(row, "Devolver", entry.itemId, () => {
+            addItemAction(row, "Retorna", entry.itemId, () => {
                 runAction(async () => {
                     await request(inventoryPath + "/" + encodeURIComponent(entry.itemId), "DELETE");
                     try {
                         await renderInventory();
-                        showStatus("Objeto devuelto.");
+                        showStatus("Objecte retornat.");
                     } catch {
                         table.tBodies[0].replaceChildren();
-                        showStatus("Objeto devuelto. Recarga la página para ver el inventario.", true);
+                        showStatus("Objecte retornat. Recarrega la pàgina per veure l'inventari.", true);
                     }
                 }, table.querySelectorAll("button"));
             });
         }
-        showStatus(entries.length ? "" : "Todavía no tienes objetos.");
+        showStatus(entries.length ? "" : "Encara no tens objectes.");
     }
 
     runAction(renderInventory);
