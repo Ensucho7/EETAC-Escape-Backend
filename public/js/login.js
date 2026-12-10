@@ -41,7 +41,7 @@ function initAccount(form) {
             showStatus(registering ? "Creant el compte…" : "Entrant…");
             const user = await request(registering ? "users" : "sessions", "POST", data);
             if (!user?.id) throw new Error("No s'ha pogut iniciar la sessió.");
-            sessionStorage.setItem(sessionKey, user.id);
+            localStorage.setItem(sessionKey, user.id);
             location.assign("home.html");
         }, [form.querySelector("fieldset"), ...tabs]);
     });

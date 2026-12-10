@@ -4,7 +4,7 @@
 const api = "/dsaApp/";
 const sessionKey = "eetacEscape.userId";
 const themeKey = "eetacEscape.theme";
-const userId = sessionStorage.getItem(sessionKey);
+const userId = localStorage.getItem(sessionKey);
 const userPath = "users/" + encodeURIComponent(userId);
 
 async function request(path, method = "GET", data) {
@@ -37,7 +37,7 @@ function requireSession() {
 }
 
 function logout() {
-    sessionStorage.removeItem(sessionKey);
+    localStorage.removeItem(sessionKey);
     location.assign("index.html");
 }
 
@@ -225,3 +225,8 @@ function segBar(total, done) {
 }
 
 renderShell();
+
+/* Fa la web instal·lable com a app (PWA) */
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+}
