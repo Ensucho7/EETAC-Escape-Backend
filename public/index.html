@@ -3,86 +3,57 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b1425" />
-    <title>Accés | EETAC Escape</title>
-    <link rel="stylesheet" href="css/escape.css" />
+    <title>Entra | EETAC Escape</title>
+    <link rel="stylesheet" href="css/app.css" />
     <script src="js/common.js" defer></script>
     <script src="js/login.js" defer></script>
-    <script src="js/visuals.js" defer></script>
   </head>
-  <body class="access-page">
-    <main class="access-shell">
+  <body data-page="entrar">
+    <main class="shell access">
+      <svg class="access-lines" viewBox="0 0 900 300" aria-hidden="true">
+        <path class="ln ln-b" d="M120 300V170l60-60h380"/>
+        <path class="ln ln-a" d="M0 240h220l130-130h550"/>
+        <circle class="shape on" cx="140" cy="240" r="11"/>
+        <path class="shape" d="m300 148 12 21h-24z"/>
+        <rect class="shape" x="420" y="100" width="20" height="20" rx="1.5"/>
+        <path class="shape" d="m600 98 12 12-12 12-12-12z"/>
+        <path class="shape" d="m230 98 11 8-4 13h-14l-4-13z"/>
+      </svg>
+
       <section class="access-story">
-        <a class="brand" href="index.html"
-          ><span class="brand-mark">↗</span>EETAC ESCAPE</a
-        >
-        <div class="story-copy">
-          <p class="eyebrow">EL TEU CAMPUS. LA TEVA MISSIÓ.</p>
-          <h1>L'última classe.<br /><em>La teva gran escapada.</em></h1>
-          <p>
-            Sis assignatures. Un campus ple de secrets. Entra, reuneix el teu
-            equip i troba la sortida.
-          </p>
-          <div class="orbit-art" aria-hidden="true">
-            <div class="orbit-ring"></div>
-            <img src="assets/fragment.png" alt="" />
-          </div>
-          <div class="mission-strip">
-            <span>MV</span><span>CESA</span><span>INFO</span><span>ERM</span
-            ><span>ER</span><span>EG</span>
-          </div>
+        <a class="brand" href="index.html" id="brand">eetac <b>escape</b></a>
+        <h1 class="display-xl">L'última<br />classe.</h1>
+        <p class="lead">Sis assignatures. Cinc fragments. Una sola sortida.<br />Entra i continua on ho vas deixar.</p>
+      </section>
+
+      <form class="access-card" id="accountForm" novalidate>
+        <div class="tabs" role="group" aria-label="Mode">
+          <button type="button" data-mode="login" aria-pressed="true">Entra</button>
+          <button type="button" data-mode="register" aria-pressed="false">Registra't</button>
         </div>
-        <p class="story-footer">ENGINY · EXPLORACIÓ · EETAC</p>
-      </section>
-      <section class="access-card">
-        <p class="eyebrow">ACCÉS AL CAMPUS</p>
-        <h2>El teu següent repte<br />comença aquí.</h2>
-        <p class="muted">Inicia la sessió o crea el teu compte per començar.</p>
-        <form id="accountForm">
-          <fieldset>
-            <div class="form-group">
-              <label for="username">Usuari</label
-              ><input
-                id="username"
-                name="username"
-                autocomplete="username"
-                placeholder="El teu nom de jugador"
-                required
-              />
-            </div>
-            <div class="form-group">
-              <label for="password">Contrasenya</label
-              ><input
-                type="password"
-                id="password"
-                name="password"
-                autocomplete="current-password"
-                placeholder="La teva clau d'accés"
-                required
-              />
-            </div>
-            <div class="form-group">
-              <label for="email"
-                >Correu electrònic
-                <span class="muted">· per registrar-te</span></label
-              ><input
-                type="email"
-                id="email"
-                name="email"
-                autocomplete="email"
-                placeholder="nom@estudiantat.upc.edu"
-                required
-              />
-            </div>
-            <button type="submit" class="btn primary" formnovalidate>
-              Inicia la sessió <span aria-hidden="true">↗</span></button
-            ><button type="submit" class="btn secondary" value="register">
-              Crea un compte
-            </button>
-          </fieldset>
-        </form>
-        <p id="status" role="status" aria-live="polite"></p>
-      </section>
+        <div class="stack">
+          <h2 class="display-m" id="formTitle">Hola de nou</h2>
+          <p class="small muted" id="formLead">Entra amb el teu usuari del joc.</p>
+        </div>
+        <fieldset class="stack" style="border:0;margin:0;padding:0">
+          <div class="field">
+            <label for="username">Usuari</label>
+            <input id="username" name="username" autocomplete="username" placeholder="El teu nom d'usuari" required />
+          </div>
+          <div class="field" id="emailField" hidden>
+            <label for="email">Correu</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="nom@estudiantat.upc.edu" />
+          </div>
+          <div class="field">
+            <label for="password">Contrasenya</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required />
+          </div>
+          <button class="btn btn-primary btn-block" type="submit" id="submitBtn">Entra <span aria-hidden="true">→</span></button>
+        </fieldset>
+        <p class="status" id="status" role="status"></p>
+      </form>
+
+      <p class="access-foot label">v3 · DSA · EETAC 2026</p>
     </main>
   </body>
 </html>

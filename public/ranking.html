@@ -3,65 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b1425" />
-    <title>Classificació | EETAC Escape</title>
-    <link rel="stylesheet" href="css/escape.css" />
+    <title>Rànquing | EETAC Escape</title>
+    <link rel="stylesheet" href="css/app.css" />
     <script src="js/common.js" defer></script>
     <script src="js/ranking.js" defer></script>
-    <script src="js/visuals.js" defer></script>
   </head>
-  <body>
-    <header class="site-header">
-      <a class="brand" href="home.html"
-        ><span class="brand-mark">↗</span
-        ><span>EETAC<span class="brand-light"> ESCAPE</span></span></a
-      >
-      <nav aria-label="Navegació principal">
-        <a href="home.html">Perfil</a><a href="shop.html">Botiga</a
-        ><a href="inventory.html">Inventari</a
-        ><a class="active" aria-current="page" href="ranking.html"
-          >Classificació</a
-        >
-      </nav>
-      <a id="sessionLink" class="session-link" href="index.html"
-        >Inicia la sessió</a
-      >
-    </header>
-    <main class="page">
-      <section class="page-heading">
+  <body data-page="ranquing">
+    <header id="appHeader"></header>
+    <main class="shell page">
+      <section class="page-head">
         <div>
-          <p class="eyebrow">CLASSIFICACIÓ GLOBAL</p>
-          <h1>L'enginy<br />deixa empremta.</h1>
-          <p class="muted">
-            Les millors partides del campus. Cada segon compta.
-          </p>
+          <p class="label accent">Rànquing</p>
+          <h1 class="display-l">Qui ha escapat<br />més ràpid.</h1>
         </div>
-        <div class="rank-symbol" aria-hidden="true">✦</div>
+        <span class="chip plain" id="rankCount">—</span>
       </section>
-      <section
-        id="podium"
-        class="podium"
-        aria-label="Millors partides"
-        hidden
-      ></section>
-      <div class="ranking-wrap">
-        <table
-          class="ranking-table"
-          id="ranking"
-          aria-label="CLASSIFICACIÓ GLOBAL"
-        >
-          <thead>
-            <tr>
-              <th scope="col">Posició</th>
-              <th scope="col">ID del jugador</th>
-              <th scope="col">Puntuació</th>
-              <th scope="col">Temps (s)</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
-      <p id="status" role="status" aria-live="polite"></p>
+      <section class="podium" id="podium" aria-label="Podi"></section>
+      <section class="board" id="board" aria-label="Classificació"></section>
+      <p class="status" id="status" role="status"></p>
     </main>
   </body>
 </html>

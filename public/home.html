@@ -3,87 +3,47 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b1425" />
-    <title>Perfil | EETAC Escape</title>
-    <link rel="stylesheet" href="css/escape.css" />
+    <title>Inici | EETAC Escape</title>
+    <link rel="stylesheet" href="css/app.css" />
     <script src="js/common.js" defer></script>
     <script src="js/home.js" defer></script>
-    <script src="js/visuals.js" defer></script>
   </head>
-  <body>
-    <header class="site-header">
-      <a class="brand" href="home.html"
-        ><span class="brand-mark">↗</span
-        ><span>EETAC<span class="brand-light"> ESCAPE</span></span></a
-      >
-      <nav aria-label="Navegació principal">
-        <a class="active" aria-current="page" href="home.html">Perfil</a
-        ><a href="shop.html">Botiga</a><a href="inventory.html">Inventari</a
-        ><a href="ranking.html">Classificació</a>
-      </nav>
-      <a id="sessionLink" class="session-link" href="index.html"
-        >Inicia la sessió</a
-      >
-    </header>
-    <main class="page">
-      <section class="page-heading">
+  <body data-page="inici">
+    <header id="appHeader"></header>
+    <main class="shell page">
+      <section class="page-head">
         <div>
-          <p class="eyebrow">CENTRE D'OPERACIONS</p>
-          <h1>La teva pròxima missió<br />t'espera.</h1>
-          <p class="muted">
-            Prepara el teu equip. Cada assignatura obre una nova porta.
-          </p>
+          <p class="label accent" id="greeting">Bon dia</p>
+          <h1 class="display-l">Següent parada:<br /><span id="nextName">…</span></h1>
+          <p class="lead" id="nextLead"></p>
         </div>
-        <img
-          class="heading-art"
-          src="assets/fragment.png"
-          alt="Fragment d'energia del campus"
-        />
+        <div class="row">
+          <button class="btn btn-ghost" type="button" id="hintsBtn" aria-expanded="false" aria-controls="hintsPanel">Veure pistes</button>
+          <a class="btn btn-primary" href="#" id="playBtn">Continua al joc <span aria-hidden="true">→</span></a>
+        </div>
       </section>
-      <dl id="profile" class="stats">
-        <div>
-          <dt>Jugador</dt>
-          <dd id="profileName">—</dd>
+
+      <section class="panel map" aria-labelledby="routeTitle">
+        <div class="panel-head">
+          <h2 class="label" id="routeTitle">La teva ruta</h2>
+          <div class="row" id="routeProgress"></div>
         </div>
-        <div>
-          <dt>Saldo disponible</dt>
-          <dd><span id="profileEcts">—</span> <small>ECTS</small></dd>
-        </div>
-        <div>
-          <dt>Nivell actual</dt>
-          <dd><span id="currentLevel">—</span> <small>/ 6</small></dd>
-        </div>
-      </dl>
-      <div class="dashboard-grid">
-        <section class="panel">
-          <p class="eyebrow">RUTA D'ESCAPADA</p>
-          <h2>Tria el teu repte</h2>
-          <div class="mission-strip">
-            <span>MV</span><span>CESA</span><span>INFO</span><span>ERM</span
-            ><span>ER</span><span>EG</span>
-          </div>
-          <form id="levelForm">
-            <fieldset disabled>
-              <div class="form-group">
-                <label for="level">Selecciona un nivell</label
-                ><select id="level" name="level" required></select>
-              </div>
-              <button class="btn primary" type="submit">
-                Inicialitza el nivell <span aria-hidden="true">↗</span>
-              </button>
-            </fieldset>
-          </form>
-          <p id="status" role="status" aria-live="polite"></p>
-        </section>
-        <a href="shop.html" class="quick-card"
-          ><img src="assets/cafe.png" alt="Cafè energètic" />
-          <div>
-            <p class="eyebrow">EQUIPA'T</p>
-            <h2>Un cafè.<br />Mil possibilitats.</h2>
-            <span class="text-link">Explora la botiga ↗</span>
-          </div></a
-        >
-      </div>
+        <ol class="route" id="route"></ol>
+        <p class="route-hint">Toca una estació desbloquejada per canviar de nivell.</p>
+      </section>
+
+      <section class="panel" id="hintsPanel" hidden aria-labelledby="hintsTitle">
+        <div class="panel-head"><h2 class="label" id="hintsTitle">Pistes</h2><span class="small muted">Cada pista costa ECTS.</span></div>
+        <div class="hints" id="hints"></div>
+      </section>
+
+      <section class="stats" aria-label="Resum">
+        <div class="stat"><span class="label">Saldo</span><span class="number" id="statEcts">—</span><span class="small muted">ECTS disponibles</span></div>
+        <div class="stat"><span class="label">Fragments</span><span class="number" id="statFrags">—</span><span class="small muted">Necessites els 5 per a EG</span></div>
+        <div class="stat"><span class="label">Millor puntuació</span><span class="number" id="statBest">—</span><span class="small muted" id="statBestNote">Encara cap partida</span></div>
+        <div class="stat"><span class="label">Partides</span><span class="number" id="statGames">—</span><span class="small muted" id="statTime">—</span></div>
+      </section>
+      <p class="status" id="status" role="status"></p>
     </main>
   </body>
 </html>

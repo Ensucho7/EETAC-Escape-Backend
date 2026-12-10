@@ -3,54 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b1425" />
     <title>Botiga | EETAC Escape</title>
-    <link rel="stylesheet" href="css/escape.css" />
+    <link rel="stylesheet" href="css/app.css" />
     <script src="js/common.js" defer></script>
     <script src="js/shop.js" defer></script>
-    <script src="js/visuals.js" defer></script>
   </head>
-  <body>
-    <header class="site-header">
-      <a class="brand" href="home.html"
-        ><span class="brand-mark">↗</span
-        ><span>EETAC<span class="brand-light"> ESCAPE</span></span></a
-      >
-      <nav aria-label="Navegació principal">
-        <a href="home.html">Perfil</a
-        ><a class="active" aria-current="page" href="shop.html">Botiga</a
-        ><a href="inventory.html">Inventari</a
-        ><a href="ranking.html">Classificació</a>
-      </nav>
-      <a id="sessionLink" class="session-link" href="index.html"
-        >Inicia la sessió</a
-      >
-    </header>
-    <main class="page">
-      <section class="page-heading">
+  <body data-page="botiga">
+    <header id="appHeader"></header>
+    <main class="shell page">
+      <section class="page-head">
         <div>
-          <p class="eyebrow">LA BOTIGA DEL CAMPUS</p>
-          <h1>Equip per a<br />l'impossible.</h1>
-          <p class="muted">
-            Inverteix els teus ECTS en aliats per a la teva pròxima missió.
-          </p>
+          <p class="label accent">Botiga</p>
+          <h1 class="display-l">Equipa't abans<br />de la propera classe.</h1>
         </div>
-        <img class="heading-art" src="assets/casc.png" alt="" />
+        <div class="balance">
+          <span class="label">El teu saldo</span>
+          <span class="value"><span class="number display-m" id="balance">—</span><span class="label">ECTS</span><span class="delta" id="delta" aria-hidden="true"></span></span>
+        </div>
       </section>
-      <div class="catalog-wrap">
-        <table class="catalog" id="shopItems" aria-label="LA BOTIGA DEL CAMPUS">
-          <thead>
-            <tr>
-              <th scope="col">Objecte</th>
-              <th scope="col">Descripció</th>
-              <th scope="col">Preu (ECTS)</th>
-              <th scope="col">Acció</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
-      <p id="status" role="status" aria-live="polite"></p>
+      <section class="grid-cards" id="shopItems" aria-label="Objectes"></section>
+      <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Pots retornar qualsevol objecte des de l'inventari i recuperaràs els ECTS.</p>
+      <p class="status" id="status" role="status"></p>
     </main>
   </body>
 </html>

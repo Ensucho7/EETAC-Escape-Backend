@@ -3,53 +3,32 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b1425" />
     <title>Inventari | EETAC Escape</title>
-    <link rel="stylesheet" href="css/escape.css" />
+    <link rel="stylesheet" href="css/app.css" />
     <script src="js/common.js" defer></script>
     <script src="js/inventory.js" defer></script>
-    <script src="js/visuals.js" defer></script>
   </head>
-  <body>
-    <header class="site-header">
-      <a class="brand" href="home.html"
-        ><span class="brand-mark">↗</span
-        ><span>EETAC<span class="brand-light"> ESCAPE</span></span></a
-      >
-      <nav aria-label="Navegació principal">
-        <a href="home.html">Perfil</a><a href="shop.html">Botiga</a
-        ><a class="active" aria-current="page" href="inventory.html"
-          >Inventari</a
-        ><a href="ranking.html">Classificació</a>
-      </nav>
-      <a id="sessionLink" class="session-link" href="index.html"
-        >Inicia la sessió</a
-      >
-    </header>
-    <main class="page">
-      <section class="page-heading">
+  <body data-page="inventari">
+    <header id="appHeader"></header>
+    <main class="shell page">
+      <section class="page-head">
         <div>
-          <p class="eyebrow">EL TEU INVENTARI</p>
-          <h1>Tot a punt<br />per escapar.</h1>
-          <p class="muted">
-            Els teus objectes, els teus fragments i una sortida per descobrir.
-          </p>
+          <p class="label accent">Inventari</p>
+          <h1 class="display-l">La teva motxilla.</h1>
         </div>
-        <img class="heading-art" src="assets/fragment.png" alt="" />
       </section>
-      <div class="catalog-wrap">
-        <table class="catalog" id="inventoryItems" aria-label="EL TEU INVENTARI">
-          <thead>
-            <tr>
-              <th scope="col">ID de l'objecte</th>
-              <th scope="col">Unitats</th>
-              <th scope="col">Acció</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
-      <p id="status" role="status" aria-live="polite"></p>
+      <section class="panel map" aria-labelledby="fragTitle">
+        <div class="panel-head">
+          <div class="stack" style="gap:6px"><h2 class="display-s" id="fragTitle">Fragments</h2></div>
+          <div class="row" id="fragProgress"></div>
+        </div>
+        <div class="slots" id="slots"></div>
+      </section>
+      <section class="stack" aria-labelledby="objTitle">
+        <h2 class="display-s" id="objTitle">Objectes</h2>
+        <div class="items" id="inventoryItems"></div>
+      </section>
+      <p class="status" id="status" role="status"></p>
     </main>
   </body>
 </html>

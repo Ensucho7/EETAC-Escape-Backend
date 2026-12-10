@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Perfil | EETAC Escape</title>
+    <link rel="stylesheet" href="css/app.css" />
+    <script src="js/common.js" defer></script>
+    <script src="js/profile.js" defer></script>
+  </head>
+  <body data-page="perfil">
+    <header id="appHeader"></header>
+    <main class="shell page">
+      <section class="page-head">
+        <div>
+          <p class="label accent">Perfil</p>
+          <h1 class="display-l">El teu expedient.</h1>
+        </div>
+      </section>
+      <section class="profile">
+        <aside class="identity">
+          <span class="avatar l" id="pfAvatar">·</span>
+          <div class="stack" style="gap:4px">
+            <h2 class="display-m" id="pfName">…</h2>
+            <span class="small muted" id="pfEmail"></span>
+          </div>
+          <span class="chip" id="pfLevel">—</span>
+          <hr />
+          <div class="kv"><span class="muted">ECTS</span><strong id="pfEcts">—</strong></div>
+          <div class="kv"><span class="muted">Fragments</span><strong id="pfFrags">—</strong></div>
+          <div class="kv"><span class="muted">Temps total</span><strong id="pfTime">—</strong></div>
+          <hr />
+          <div class="field">
+            <label for="theme">Tema (proves)</label>
+            <select id="theme" class="select"></select>
+          </div>
+          <button class="btn btn-ghost btn-block" type="button" id="logoutBtn">Tanca la sessió</button>
+        </aside>
+        <div class="stack" style="gap:24px">
+          <div class="stats three">
+            <div class="stat"><span class="label">Partides</span><span class="number" id="pfGames">—</span></div>
+            <div class="stat"><span class="label">Millor puntuació</span><span class="number" id="pfBest">—</span></div>
+            <div class="stat"><span class="label">Pistes usades</span><span class="number" id="pfHints">—</span></div>
+          </div>
+          <div class="outline history">
+            <h2 class="label" style="margin-bottom:16px">Historial de partides</h2>
+            <table class="table" id="games"><thead><tr><th>Data</th><th>Estat</th><th>Punts</th><th>Temps</th><th>Errors</th></tr></thead><tbody></tbody></table>
+          </div>
+        </div>
+      </section>
+      <p class="status" id="status" role="status"></p>
+    </main>
+  </body>
+</html>
