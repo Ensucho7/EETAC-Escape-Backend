@@ -1,0 +1,32 @@
+[
+  {
+    "date": "2026-12-10",
+    "question": "Per a què serveixen els ECTS?",
+    "answer": "Pots gastar-los a la botiga per comprar objectes o demanar pistes durant la partida.",
+    "sender": "Laia"
+  },
+  {
+    "date": "2026-12-11",
+    "question": "Què passa si compro dos cafès?",
+    "answer": "Cada cafè costa 5 ECTS. Per 10 ECTS tindràs dues unitats a la mateixa entrada de l'inventari.",
+    "sender": "Marc"
+  },
+  {
+    "date": "2026-12-12",
+    "question": "Puc recuperar els ECTS d'una compra?",
+    "answer": "Sí. Quan tornes un objecte de l'inventari, recuperes el preu d'una unitat.",
+    "sender": "Júlia"
+  },
+  {
+    "date": "2026-12-13",
+    "question": "Com desbloquejo el nivell 6?",
+    "answer": "Necessites un fragment de cada assignatura (MV, CESA, INFO, ERM i ER). En entrar al nivell, es consumeixen els cinc fragments.",
+    "sender": "Nil"
+  },
+  {
+    "date": "2026-12-14",
+    "question": "Per què la meva partida no surt al rànquing?",
+    "answer": "Només hi apareixen les partides completades, ordenades de més a menys puntuació.",
+    "sender": "Aina"
+  }
+]
