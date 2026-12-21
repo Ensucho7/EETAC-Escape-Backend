@@ -30,7 +30,8 @@ async function request(path, method = "GET", data) {
 
 function requireSession() {
     if (!userId) {
-        location.replace("index.html");
+        const here = location.pathname.split("/").pop() || "home.html";
+        location.replace("login.html?next=" + encodeURIComponent(here));
         return false;
     }
     return true;
@@ -144,10 +145,10 @@ function renderShell() {
     {
         header.className = "site-header";
         header.innerHTML = `<div class="shell">
-            <a class="brand" href="home.html" aria-label="EETAC Escape, inici">${logo}<span>eetac <b>escape</b></span></a>
+            <a class="brand" href="home.html" aria-label="EETAC Escape, inici del joc">${logo}<span>eetac <b>escape</b></span></a>
             <nav class="nav" aria-label="Navegació principal">${links(false)}</nav>
             <div class="player">
-              <span class="chip" title="ECTS disponibles">${icons.ects}<span data-ects>—</span> ECTS</span>
+              <a class="chip chip-link" href="ects.html" title="ECTS disponibles · Compra'n més"${current === "ects" ? ' aria-current="page"' : ""}>${icons.ects}<span data-ects>—</span> ECTS<span class="plus" aria-hidden="true">+</span></a>
               <a class="avatar" href="profile.html" aria-label="El teu perfil"${current === "perfil" ? ' aria-current="page"' : ""} data-initial>·</a>
             </div></div>`;
     }
@@ -222,6 +223,36 @@ function segBar(total, done) {
         bar.append(el("i", { class: i < done ? "on" : i === done ? "next" : "" }));
     }
     return bar;
+}
+
+/* ---------- Paquets d'ECTS (compra simulada) ---------- */
+function formatEur(cents) {
+    return (Number(cents || 0) / 100).toLocaleString("ca-ES", { style: "currency", currency: "EUR" });
+}
+function coinArt(count) {
+    // Una moneda que gira i, a sota, una pila que creix amb la mida del paquet
+    const flats = Array.from({ length: Math.min(count, 5) }, (_, i) =>
+        `<span class="coin flat" style="bottom:${i * 7}px"></span>`).join("");
+    return `<div class="coin-stack" aria-hidden="true">${flats}<span class="coin spin" style="bottom:${Math.min(count, 5) * 7 + 10}px"><b></b><i></i></span></div>`;
+}
+function packCard(pack, index, onBuy, buyLabel = "Compra") {
+    const card = el("article", { class: "pack reveal" + (pack.destacat ? " hot" : ""), style: `--d:${index}` },
+        `${pack.destacat ? '<span class="ribbon">El més triat</span>' : ""}
+         <div class="coins">${coinArt(index + 1)}</div>
+         <div class="stack" style="gap:4px"><p class="label"></p>
+           <p class="amount"><span class="number"></span><span class="label">ECTS</span></p>
+           <p class="bonus"></p></div>
+         <p class="eur"></p>`);
+    card.querySelector(".stack .label").textContent = pack.nom;
+    card.querySelector(".amount .number").textContent = formatNumber(pack.ects);
+    card.querySelector(".bonus").textContent = pack.bonus ? `+${formatNumber(pack.bonus)} de regal` : "";
+    card.querySelector(".eur").textContent = formatEur(pack.preuCentims);
+    const btn = el("button", { class: "btn " + (pack.destacat ? "btn-primary" : "btn-ghost"), type: "button" });
+    btn.textContent = buyLabel;
+    btn.setAttribute("aria-label", `${buyLabel}: ${pack.nom}, ${pack.ects + pack.bonus} ECTS per ${formatEur(pack.preuCentims)} (simulat)`);
+    btn.addEventListener("click", () => onBuy(pack, btn));
+    card.append(btn);
+    return card;
 }
 
 renderShell();

@@ -1,8 +1,14 @@
 "use strict";
 
+/* Només deixem tornar a pàgines de la mateixa web (evita redireccions a llocs externs) */
+function nextPage() {
+    const next = new URLSearchParams(location.search).get("next") || "";
+    return /^[a-z]+\.html(#[\w-]*)?$/.test(next) ? next : "home.html";
+}
+
 function initAccount(form) {
     if (userId) {
-        location.replace("home.html");
+        location.replace(nextPage());
         return;
     }
     document.getElementById("brand").insertAdjacentHTML("afterbegin", logo);
@@ -25,6 +31,10 @@ function initAccount(form) {
         showStatus("");
     }));
 
+    if (new URLSearchParams(location.search).get("mode") === "register") {
+        form.querySelector('[data-mode="register"]').click();
+    }
+
     form.addEventListener("submit", event => {
         event.preventDefault();
         const username = form.elements.username.value.trim();
@@ -42,7 +52,7 @@ function initAccount(form) {
             const user = await request(registering ? "users" : "sessions", "POST", data);
             if (!user?.id) throw new Error("No s'ha pogut iniciar la sessió.");
             localStorage.setItem(sessionKey, user.id);
-            location.assign("home.html");
+            location.assign(nextPage());
         }, [form.querySelector("fieldset"), ...tabs]);
     });
 }

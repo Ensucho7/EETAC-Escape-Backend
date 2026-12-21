@@ -110,6 +110,19 @@ public class GameManagerTest {
     }
 
     @Test
+    public void testAddEctsFromSimulatedPurchase() {
+        edu.upc.dsa.models.EctsPack pack = edu.upc.dsa.models.EctsPack.find("CARPETA");
+        assertNotNull(pack);
+        User updated = this.gm.addEcts(this.user.getId(), pack.total());
+        assertNotNull(updated);
+        assertEquals(100 + 340, updated.getEcts());
+        assertEquals(440, ects());
+        assertNull(this.gm.addEcts(this.user.getId(), 0));
+        assertNull(this.gm.addEcts("noexisteix", 50));
+        assertNull(edu.upc.dsa.models.EctsPack.find("FALS"));
+    }
+
+    @Test
     public void testBuyWithoutEnoughEcts() {
         assertNull(this.gm.addInventoryItem(this.user.getId(), "CASC", 10));
         assertEquals(100, ects());

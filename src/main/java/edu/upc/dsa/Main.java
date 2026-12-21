@@ -37,6 +37,8 @@ public class Main {
         final HttpServer server = startServer();
 
         StaticHttpHandler staticHttpHandler = new StaticHttpHandler("./public/");
+        // Sense memòria cau de fitxers: així els canvis a public/ es veuen sense reiniciar
+        staticHttpHandler.setFileCacheEnabled(false);
         server.getServerConfiguration().addHttpHandler(staticHttpHandler, "/");
 
         System.out.println("Servidor arrencat a " + BASE_URI);

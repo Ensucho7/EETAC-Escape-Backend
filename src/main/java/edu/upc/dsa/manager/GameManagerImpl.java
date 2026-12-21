@@ -270,6 +270,25 @@ public class GameManagerImpl implements GameManager {
         }
     }
 
+    public User addEcts(String userId, int amount) {
+        logger.info("Entrant a addEcts amb userId " + userId + " i amount " + amount);
+        if (amount <= 0) {
+            logger.error("Error a addEcts: quantitat no positiva");
+            return null;
+        }
+        try (Session session = FactorySession.openSession()) {
+            User user = session.get(User.class, userId);
+            if (user == null) {
+                logger.error("Error a addEcts: usuari no trobat");
+                return null;
+            }
+            user.setEcts(user.getEcts() + amount);
+            session.update(user);
+            logger.info("Sortint de addEcts amb saldo " + user.getEcts());
+            return user;
+        }
+    }
+
     public User updateUserLevel(String userId, int ordre) {
         logger.info("Entrant a updateUserLevel amb userId " + userId + " i ordre " + ordre);
         try (Session session = FactorySession.openSession()) {

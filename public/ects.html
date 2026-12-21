@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Compra ECTS | EETAC Escape</title>
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="css/app.css?v=7" />
+    <script src="js/common.js?v=7" defer></script>
+    <script src="js/ects.js?v=7" defer></script>
+  </head>
+  <body data-page="ects">
+    <header id="appHeader"></header>
+    <main class="shell page">
+      <section class="page-head">
+        <div>
+          <p class="label accent">ECTS</p>
+          <h1 class="display-l">Recarrega<br />el teu saldo.</h1>
+        </div>
+        <div class="balance">
+          <span class="label">El teu saldo</span>
+          <span class="value"><span class="number display-m" id="balance">—</span><span class="label">ECTS</span><span class="delta" id="delta" aria-hidden="true"></span></span>
+        </div>
+      </section>
+
+      <p class="sim-banner"><strong>Simulat</strong><span>Això és una demostració per al projecte: el pagament és fictici, no es cobra res i no es demana cap dada bancària. Els ECTS sí que s'afegeixen al teu compte.</span></p>
+
+      <section class="packs" id="packs" aria-label="Paquets d'ECTS"></section>
+
+      <section class="perks" aria-label="Avantatges">
+        <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 4 14h7l-1 7 9-11h-7z"/></svg><div><strong>Al moment</strong><span class="small muted">Els ECTS arriben al compte en acabar el pagament.</span></div></div>
+        <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v12H4zM4 11h16M8 3v4M16 3v4"/></svg><div><strong>A l'app i al web</strong><span class="small muted">És el mateix saldo: el veuràs també al joc d'Android.</span></div></div>
+        <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><div><strong>Sense risc</strong><span class="small muted">No hi ha cap passarel·la real: és impossible pagar de debò.</span></div></div>
+      </section>
+      <p class="status" id="status" role="status"></p>
+    </main>
+
+    <!-- Pagament simulat -->
+    <dialog class="checkout" id="checkout" aria-labelledby="coTitle">
+      <div class="co-head">
+        <span class="label" id="coTitle">Pagament simulat</span>
+        <button class="co-close" type="button" id="coClose" aria-label="Tanca">×</button>
+      </div>
+
+      <div class="co-body" data-step="pay">
+        <div class="co-sum">
+          <div class="stack" style="gap:4px"><span class="label" id="coPack">—</span><span><span class="number" id="coEcts">—</span> <span class="label">ECTS</span></span></div>
+          <div class="coin-stack" aria-hidden="true"><span class="coin spin" style="bottom:14px"><b></b><i></i></span></div>
+        </div>
+        <div class="fake-card" id="fakeCard" aria-label="Targeta de prova, no real">
+          <div class="row" style="justify-content:space-between"><span class="chipc"></span><span class="brandc">eetac pay</span></div>
+          <span class="num">4242 4242 4242 4242</span>
+          <div class="row2"><span>Targeta de prova</span><span>12/30</span></div>
+        </div>
+        <p class="small muted">Fem servir aquesta targeta de prova: no cal que escriguis res i no s'envia cap dada bancària.</p>
+        <div class="co-total"><span>Total</span><span class="eur" id="coPrice">—</span></div>
+        <button class="btn btn-primary btn-block" type="button" id="coPay">Paga</button>
+      </div>
+
+      <div class="co-body" data-step="processing" hidden>
+        <h2 class="display-s">Processant el pagament…</h2>
+        <span class="co-bar" id="coBar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <ol class="co-steps" style="list-style:none;margin:0;padding:0" id="coSteps">
+          <li>Connectant amb el banc fictici</li>
+          <li>Autoritzant el pagament de prova</li>
+          <li>Afegint els ECTS al teu compte</li>
+        </ol>
+      </div>
+
+      <div class="co-body co-done" data-step="done" hidden>
+        <span class="co-check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span>
+        <p class="co-plus" id="coPlus">+0</p>
+        <p class="lead">ECTS afegits al teu compte.</p>
+        <div class="receipt">
+          <div><span class="muted">Rebut</span><span class="label" id="coReceipt">—</span></div>
+          <div><span class="muted">Import (simulat)</span><span id="coPaid">—</span></div>
+          <div><span class="muted">Nou saldo</span><strong id="coNew">—</strong></div>
+        </div>
+        <div class="row" style="width:100%">
+          <a class="btn btn-ghost" href="shop.html" style="flex:1">Ves a la botiga</a>
+          <button class="btn btn-primary" type="button" id="coDone" style="flex:1">Fet</button>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

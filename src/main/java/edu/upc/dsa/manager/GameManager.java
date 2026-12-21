@@ -47,6 +47,8 @@ public interface GameManager {
     List<Hint> getHintsByLevel(String levelId);
     User useHint(String userId, String hintId);
 
+    User addEcts(String userId, int amount);
+
     User updateUserLevel(String userId, int ordre);
 
     GameSession createGameSession(String userId, String data);
